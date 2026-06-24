@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark">
+
+    <!-- Caller info -->
+    <TextView
+        android:id="@+id/tv_caller_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/unknown"
+        android:textColor="@color/text_primary"
+        android:textSize="28sp"
+        android:fontFamily="sans-serif-light"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="64dp" />
+
+    <TextView
+        android:id="@+id/tv_caller_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tv_caller_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <!-- Call status -->
+    <TextView
+        android:id="@+id/tv_call_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Active"
+        android:textColor="@color/green_answer"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/tv_caller_number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <!-- Chronometer -->
+    <Chronometer
+        android:id="@+id/chronometer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/tv_call_status"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <!-- DTMF Input display -->
+    <TextView
+        android:id="@+id/tv_dtmf_input"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="24sp"
+        android:letterSpacing="0.2"
+        app:layout_constraintTop_toBottomOf="@id/chronometer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <!-- Action buttons row 1: Mute, Keypad, Speaker, Bluetooth -->
+    <GridLayout
+        android:id="@+id/grid_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:columnCount="4"
+        android:rowCount="2"
+        app:layout_constraintTop_toBottomOf="@id/tv_dtmf_input"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp">
+
+        <!-- Mute -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_mute"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="🎤"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mute"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Keypad -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_keypad"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="⌨"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/keypad"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Speaker -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_speaker"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="🔊"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/speaker"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Bluetooth -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_bluetooth"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="⚡"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bluetooth"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Hold -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_hold"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="⏸"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/hold"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Add Call -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_add_call"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="➕"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_call"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Record -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp">
+            <FrameLayout
+                android:id="@+id/btn_record"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_circle_gray"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="⏺"
+                    android:textSize="26sp" />
+            </FrameLayout>
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/record"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+    </GridLayout>
+
+    <!-- DTMF Keypad (hidden by default) -->
+    <GridLayout
+        android:id="@+id/layout_keypad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="48dp"
+        android:columnCount="3"
+        android:rowCount="4"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/grid_actions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp">
+
+        <Button android:id="@+id/key1" style="@style/Widget.IPhoneCaller.DialKey" android:text="1" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key2" style="@style/Widget.IPhoneCaller.DialKey" android:text="2" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key3" style="@style/Widget.IPhoneCaller.DialKey" android:text="3" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key4" style="@style/Widget.IPhoneCaller.DialKey" android:text="4" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key5" style="@style/Widget.IPhoneCaller.DialKey" android:text="5" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key6" style="@style/Widget.IPhoneCaller.DialKey" android:text="6" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key7" style="@style/Widget.IPhoneCaller.DialKey" android:text="7" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key8" style="@style/Widget.IPhoneCaller.DialKey" android:text="8" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key9" style="@style/Widget.IPhoneCaller.DialKey" android:text="9" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key_star" style="@style/Widget.IPhoneCaller.DialKey" android:text="*" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key0" style="@style/Widget.IPhoneCaller.DialKey" android:text="0" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/key_hash" style="@style/Widget.IPhoneCaller.DialKey" android:text="#" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+    </GridLayout>
+
+    <!-- End Call button -->
+    <FrameLayout
+        android:id="@+id/btn_end_call"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_circle_red"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="48dp">
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_call_decline"
+            android:tint="@color/white"
+            android:contentDescription="@string/end_call" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

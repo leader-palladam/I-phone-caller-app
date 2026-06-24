@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background_dark">#FF0D0D0D</color>
+    <color name="surface_dark">#FF1C1C1E</color>
+    <color name="surface_card">#FF2C2C2E</color>
+    <color name="green_answer">#FF34C759</color>
+    <color name="red_decline">#FFFF3B30</color>
+    <color name="blue_accent">#FF0A84FF</color>
+    <color name="gray_icon">#FF8E8E93</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FF8E8E93</color>
+    <color name="text_missed">#FFFF3B30</color>
+    <color name="slide_track_bg">#FF3A3A3C</color>
+    <color name="slide_thumb_answer">#FF34C759</color>
+    <color name="slide_thumb_decline">#FFFF3B30</color>
+    <color name="divider">#FF3A3A3C</color>
+    <color name="status_bar">#FF0D0D0D</color>
+    <color name="bottom_nav_bg">#FF1C1C1E</color>
+    <color name="in_call_bg">#FF0D0D0D</color>
+    <color name="keypad_key_bg">#FF3A3A3C</color>
+</resources>

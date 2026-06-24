@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_dark"
+    android:padding="16dp">
+
+    <!-- Dialed number display -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/tv_dialed_number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text=""
+            android:hint="Enter number"
+            android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_primary"
+            android:textSize="36sp"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:letterSpacing="0.05" />
+
+        <ImageButton
+            android:id="@+id/btn_backspace"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_settings"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/text_secondary"
+            android:contentDescription="Backspace" />
+    </LinearLayout>
+
+    <!-- Keypad grid -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="3"
+        android:rowCount="5"
+        android:layout_marginTop="8dp">
+
+        <Button android:id="@+id/btn1" style="@style/Widget.IPhoneCaller.DialKey" android:text="1" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btn2" style="@style/Widget.IPhoneCaller.DialKey" android:text="2\nABC" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn3" style="@style/Widget.IPhoneCaller.DialKey" android:text="3\nDEF" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn4" style="@style/Widget.IPhoneCaller.DialKey" android:text="4\nGHI" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn5" style="@style/Widget.IPhoneCaller.DialKey" android:text="5\nJKL" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn6" style="@style/Widget.IPhoneCaller.DialKey" android:text="6\nMNO" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn7" style="@style/Widget.IPhoneCaller.DialKey" android:text="7\nPQRS" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn8" style="@style/Widget.IPhoneCaller.DialKey" android:text="8\nTUV" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn9" style="@style/Widget.IPhoneCaller.DialKey" android:text="9\nWXYZ" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn_star" style="@style/Widget.IPhoneCaller.DialKey" android:text="*" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btn0" style="@style/Widget.IPhoneCaller.DialKey" android:text="0\n+" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:textSize="18sp" />
+        <Button android:id="@+id/btn_hash" style="@style/Widget.IPhoneCaller.DialKey" android:text="#" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Space android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="72dp" />
+        <Button android:id="@+id/btn_plus" style="@style/Widget.IPhoneCaller.DialKey" android:text="+" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" />
+        <Space android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="72dp" />
+    </GridLayout>
+
+    <!-- Call button -->
+    <FrameLayout
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp">
+        <FrameLayout
+            android:id="@+id/btn_call"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_circle_green"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_call_answer"
+                android:tint="@color/white"
+                android:contentDescription="Call" />
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>

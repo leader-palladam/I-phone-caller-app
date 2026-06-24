@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="call_button_size">72dp</dimen>
+    <dimen name="action_button_size">64dp</dimen>
+    <dimen name="slide_track_height">72dp</dimen>
+    <dimen name="slide_thumb_size">60dp</dimen>
+    <dimen name="caller_photo_size">96dp</dimen>
+    <dimen name="caller_name_size">32sp</dimen>
+    <dimen name="caller_number_size">16sp</dimen>
+    <dimen name="dial_key_size">72dp</dimen>
+    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="page_margin">24dp</dimen>
+    <dimen name="section_spacing">16dp</dimen>
+</resources>
